@@ -1,0 +1,67 @@
+AUTOFISH 0.4 - TREO CÂU CÁ BLOX FRUITS
+=======================================
+Phần mềm đọc màn hình + giả lập chuột (không inject vào game). Chỉ dùng cho Windows.
+
+CÀI ĐẶT & CHẠY
+0. Giải nén toàn bộ thư mục (chuột phải -> Extract all). Không chạy .bat bên trong file zip.
+1. Khuyên dùng Python 3.12 64-bit: https://www.python.org/downloads/ - tick "Add python.exe to PATH".
+   Python 3.14 có thể chạy nhưng chưa được kiểm chứng trên bản này.
+2. Bấm đúp Chay_AutoFish.bat. Lần đầu chờ 1-2 phút để tạo .venv và cài thư viện.
+   - Roblox chạy quyền admin? Dùng Chay_AutoFish_Admin.bat.
+   - Muốn có AutoFish.exe: bấm đúp Tao_EXE.bat một lần trên Windows.
+   - Có thể chạy thẳng autofish.py; file .bat là cách ổn định hơn.
+
+TRƯỚC KHI BẤM START
+- Trang bị cần câu, đứng đối diện mặt nước, tắt auto-run.
+- Roblox phải hiện đầy đủ, không bị cửa sổ khác che, không bị thu nhỏ.
+- Không mặc đồ đỏ/hồng gần đầu; nhân vật cỡ chuẩn.
+- Chuột sẽ bị bot chiếm. Muốn vừa treo vừa làm việc phải dùng máy phụ/máy ảo.
+
+SỬ DỤNG
+1. Trong AutoFish bấm "Chọn chỗ thả câu (5s)": trong 5 giây chuyển sang game, rê chuột tới MẶT NƯỚC
+   muốn thả câu và giữ yên. Bíp dài = đã lưu.
+   Điểm thả câu giờ lưu theo tỉ lệ cửa sổ Roblox, nên đổi vị trí/cỡ cửa sổ vẫn bấm đúng chỗ.
+   Nếu cấu hình cũ nằm ngoài cửa sổ, bot sẽ dừng và yêu cầu chọn lại thay vì bấm ra màn hình.
+2. F6 (hoặc Ctrl+Alt+S) = bắt đầu, F7 (hoặc Ctrl+Alt+X) = dừng. Bíp cao = chạy, bíp trầm = dừng.
+   Laptop: nếu F6/F7 không ăn, giữ phím Fn hoặc dùng tổ hợp Ctrl+Alt.
+3. Nút "Test nhận diện" (20 giây): xem bot có thấy thanh minigame, chấm than, thanh sức mạnh, bảng cá không.
+
+CƠ CHẾ CÂU
+ đợi 0.3s -> giữ chuột 1s rồi thả (có kiểm tra thanh sức mạnh; không thấy thì thả ra bấm lại)
+ -> chờ chấm than hồng/đỏ -> bấm (vào minigame) -> bấm (bắt đầu câu)
+ -> tự giữ/thả chuột để ô luôn chứa cá (giữ = sang phải, thả = sang trái); ô xám đứng yên thì bấm thử lại
+ -> minigame tắt: tiến trình đầy = bắt được -> bấm hiện bảng cá -> bấm tắt (xác nhận tắt hẳn) -> đợi 1s -> lặp lại
+                  tiến trình thấp hoặc ô xám đứng yên lâu = cá thoát -> KHÔNG bấm bảng cá -> đợi 1s -> lặp lại
+                  dữ liệu không đủ = kết quả "không rõ" -> cũng không bấm bảng cá.
+
+ĐIỂM ĐÃ SỬA Ở 0.2–0.4
+- GUI mới: theme tối, thẻ thống kê, nút màu, tab Nhật ký/Cài đặt, cửa sổ ngắn hơn.
+- Nút Bắt đầu/Dừng tự disable khi bot chạy; đồng hồ vẫn hiển thị sau khi dừng.
+- Nhận diện rương vàng và ưu tiên thu rương trước khi quay lại cá. Rương đứng im nên bot giữ target theo vị trí đã nhớ.
+- Log chỉ ghi file khi bấm "Lưu log" trong GUI; bộ nhớ chỉ giữ 2000 dòng gần nhất.
+- Ghi config.json theo kiểu nguyên tử và thêm --clean khi build exe.
+- Chỗ thả câu không còn phụ thuộc toạ độ màn hình tuyệt đối khi cửa sổ Roblox đổi vị trí.
+- Bắt buộc tìm được cửa sổ Roblox và xác nhận focus; không còn fallback bấm toàn màn hình.
+- Ngưỡng chấm than mặc định hạ từ 200 xuống 140; cần 2 khung liên tiếp; tự hạ ngưỡng nhanh hơn khi lỡ cá.
+- Chỉ nâng ngưỡng chấm than sau 2 lần bấm nhầm liên tiếp, tránh làm bot càng kém nhạy.
+- Thanh minigame biến mất được xác nhận thêm 0.6s để tránh kết thúc sớm vì một khung nhận diện lỗi.
+- Ô xám đứng yên liên tục khoảng 2s được coi là câu hụt và bot thả chuột, thả câu lại.
+- Chỉ bấm lần thứ hai để tắt bảng cá khi đã thật sự thấy bảng; nếu không thấy thì lưu ảnh diag.
+- Kết quả "không rõ" không còn được mặc định tính là bắt được.
+
+KHI CÓ SỰ CỐ
+- Nhật ký chỉ ghi ra file khi bấm "Lưu log" trong GUI; bộ nhớ chỉ giữ 2000 dòng gần nhất.
+- Ảnh chẩn đoán: diag\ (tối đa 30 ảnh). Gửi file log vừa lưu, crash.log (nếu có) và vài ảnh trong diag\ khi báo lỗi.
+- Không thả được cần: xem log "thanh sức mạnh"; thử Chay_AutoFish_Admin.bat; chọn lại chỗ thả câu.
+- Không bấm khi cá cắn: xem dòng "pixel hồng/đỏ mới"; hạ "Ngưỡng chấm than" hoặc dùng "Test nhận diện".
+- Bảng cá không tắt: xem log "khong_thay_bang_ca" và ảnh diag tương ứng.
+- Mọi thông số nâng cao nằm trong config.json (sửa khi đã đóng chương trình).
+- Rương: `chest_enabled`, `chest_hold` (mặc định 2.5s), `chest_travel_grace`, `chest_min_progress`, `chest_max_grabs`.
+
+KIỂM THỬ
+- Bản 0.4 đã chạy 27 test mô phỏng cho nhận diện màu/rương, toạ độ cửa sổ, thả cần, chấm than, ô xám, bảng cá, ưu tiên rương và phân loại bắt/hụt.
+- GUI Tk và Blox Fruits chưa được chạy trực tiếp trên Windows; chưa thể cam kết 100%. Cần test thực tế và gửi log/ảnh nếu còn lỗi.
+
+LƯU Ý
+- Windows/antivirus có thể cảnh báo vì phần mềm đọc màn hình và giả lập chuột. Mã nguồn Python vẫn đọc được.
+- Tự động hóa game có thể vi phạm điều khoản của game; dùng với rủi ro của bạn, tốt nhất trên tài khoản phụ.

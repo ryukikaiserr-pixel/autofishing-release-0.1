@@ -1,0 +1,49 @@
+﻿AUTOFISH - CHANGELOG
+====================
+
+0.4 (bản ưu tiên rương + log theo yêu cầu)
+  - Nhận diện rương vàng trên thanh minigame và ưu tiên thu rương trước khi quay lại cá.
+  - Rương đứng im: bot ghi nhớ vị trí, di chuyển tới rồi giữ đủ chest_hold; chỉ cá mới dùng dự đoán chuyển động.
+  - Thêm trạng thái travel/collect cho rương, giới hạn số lần thu và không đuổi rương khi tiến trình quá thấp.
+  - Sửa xử lý cá nhanh: reset filter khi nhảy vị trí lớn, giới hạn vận tốc và thả chuột khi mất target quá lâu.
+  - Không nhả chuột vì mất dấu ô trong lúc đang thu rương.
+  - Log chỉ ghi file khi bấm "Lưu log" trong GUI; bộ nhớ giữ 2000 dòng gần nhất.
+  - Ghi config.json nguyên tử; thêm --clean khi build exe; GUI có thẻ đếm rương.
+  Kiểm thử: 27/27 test mô phỏng pass trên Linux; chưa chạy trực tiếp trên Windows/Blox Fruits.
+
+0.3 (bản giao diện mới + kiểm thử rộng hơn)
+  - Thiết kế lại GUI: cửa sổ ngắn hơn, theme tối, thẻ thống kê, nút màu, tab Nhật ký/Cài đặt.
+  - Nút Bắt đầu/Dừng tự disable khi đang chạy; đồng hồ giữ lại sau khi dừng.
+  - Test/Debug không còn fallback chụp toàn màn hình khi không thấy Roblox.
+  - Thêm test cho thả cần, chấm than, bảng cá và đồng hồ; tổng 22 test mô phỏng.
+  Kiểm thử: 22/22 test pass trên Linux; GUI Tk và Blox Fruits chưa được chạy trực tiếp trên Windows.
+
+0.2 (bản sửa độ bền)
+  Sửa các lỗi còn dang dở từ bản chat trước:
+  - Lưu chỗ thả câu theo tọa độ tương đối của cửa sổ Roblox; tự chuyển cấu hình cũ khi còn đọc được.
+  - Không fallback bấm toàn màn hình khi không tìm thấy Roblox; kiểm tra focus và yêu cầu chạy admin khi cần.
+  - Hạ ngưỡng chấm than mặc định 200 -> 140, cấu hình số khung xác nhận, tự hạ ngưỡng nhanh hơn khi lỡ cá.
+  - Chỉ nâng ngưỡng sau 2 lần bấm nhầm liên tiếp; xác nhận thêm khi thanh minigame biến mất.
+  - Ô xám đứng yên liên tục được nhận là câu hụt; tách rõ caught/escaped/incomplete/unknown.
+  - Không còn mặc định "không rõ" là bắt được; chỉ xử lý bảng cá khi kết quả là caught.
+  - Chỉ bấm tắt bảng cá khi đã thấy bảng; xác nhận màn hình sạch trước khi thả câu lại.
+  - Thêm Chay_AutoFish.bat, Chay_AutoFish_Admin.bat, Tao_EXE.bat và 17 test mô phỏng.
+  Kiểm thử: 17/17 test mô phỏng pass trên Linux; chưa chạy trực tiếp trên Windows/Blox Fruits.
+
+0.1 (bản phát hành đầu tiên)
+  Nền tảng: bản v7 do người dùng tự chỉnh (chạy tốt) + tham khảo repo KlisDev/Fishing-Macro.
+  Mới:
+  - Thả cần: kiểm tra thanh sức mạnh khi giữ chuột; lần bấm bị nuốt (bảng cá, rod chưa sẵn sàng) -> tự thả lại.
+    Tự tắt kiểm tra nếu thanh sức mạnh không bao giờ nhận ra được trên máy bạn.
+  - Nhận diện bảng cá bền hơn: tìm 2 cạnh bảng trong dải rộng + kiểm tra đối xứng (v7 dùng vùng cố định, lệch 1% là hụt).
+  - Bắt được / cá thoát: dựa vào thanh tiến trình (đầy = bắt được), thêm vào tín hiệu ô xám; chỉ tin khi đọc được tiến trình bình thường.
+  - Bộ canh chừng an toàn: dừng hẳn nếu game không phản hồi trong 20 phút (chỉnh được).
+  - Độ nhạy chấm than tự điều chỉnh (hạ khi lỡ cá cắn, nâng khi bấm nhầm).
+  - Nhật ký ra file (logs\), ảnh chẩn đoán khi có sự cố (diag\), thống kê thả cần/cắn/thoát/chờ quá lâu, tổng kết khi dừng.
+  - Giao diện: hiện phiên bản, thống kê, nút mở thư mục log, lưu cài đặt khi đóng cửa sổ, thêm tuỳ chọn an toàn/thả cần.
+  - Chay_AutoFish_Admin.bat (tự xin quyền admin); log báo có đang chạy admin hay không.
+  Giữ nguyên từ v7: nhận diện thanh minigame (kể cả chữ Safe Zone đè lên), lọc pixel cam của lửa cánh,
+  xử lý ô chuyển xám, đóng bảng cá có xác nhận, bộ điều khiển dự đoán thời gian tối ưu.
+  Kiểm thử: video + ảnh thật của người dùng (nhận diện 65/65 khung minigame, bảng cá, thanh sức mạnh, chấm than),
+  mô phỏng điều khiển (giữ cá >95% khi cá chạy bình thường), chạy thử toàn chu trình trên video với đồng hồ giả lập.
+  Chưa kiểm chứng: chạy trực tiếp trên Windows/game thật bởi tác giả (môi trường phát triển là Linux).

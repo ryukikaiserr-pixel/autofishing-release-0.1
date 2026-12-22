@@ -1,0 +1,53 @@
+{
+  "hold_moves": "increase",
+  "latency": 0.05,
+  "end_timeout": 0.5,
+  "end_confirm": 0.6,
+  "start_click_delay": [
+    0.3,
+    0.45
+  ],
+  "gray_retry_delay": 0.8,
+  "gray_miss_time": 2.0,
+  "catch_progress_min": 0.35,
+  "chest_enabled": true,
+  "chest_hold": 2.5,
+  "chest_travel_grace": 1.5,
+  "chest_min_progress": 0.2,
+  "chest_max_grabs": 4,
+  "chest_same_frac": 0.03,
+  "pre_cast_delay": 0.3,
+  "cast_hold": 1.0,
+  "cast_verify": true,
+  "cast_attempts": 3,
+  "cast_retry_gap": 0.5,
+  "cast_settle": [
+    1.1,
+    1.4
+  ],
+  "meter_min_frac": 0.08,
+  "wait_timeout": 90.0,
+  "bite_enabled": true,
+  "bite_threshold": 140,
+  "bite_confirm": 2,
+  "bite_red_diff": 40,
+  "bite_min_r": 170,
+  "bite_rg_diff": 35,
+  "bite_auto": true,
+  "after_game_delay": 0.5,
+  "card_gap": 0.5,
+  "after_card_delay": 1.0,
+  "click_pos": [
+    953,
+    315
+  ],
+  "click_rel": null,
+  "focus_window": true,
+  "move_mouse": true,
+  "max_hours": 0,
+  "stuck_minutes": 10,
+  "stop_on_stuck": false,
+  "safety_minutes": 20,
+  "diag_files": true,
+  "cfg_version": 8
+}
